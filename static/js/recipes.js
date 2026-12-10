@@ -1,4 +1,5 @@
 let cards_section = document.getElementById("cards-section");
+let searchInput = document.getElementById("recipe-search");
 
 function shortDescription(recipe) {
     let text = recipe.description || (recipe.instructions && recipe.instructions[0]) || "";
@@ -27,13 +28,17 @@ function removeFromFavorites(id) {
     localStorage.setItem('favorites', JSON.stringify(storage));
 }
 
-let data = await fecthData();
+let data = (await fecthData()).slice(0, 30);
 
-console.log(data)
-let html = "";
-for (let i = 0; i<30; i++) {
-    let recipe = data[i];
-    html += `
+function recipeMatchesSearch(recipe, query) {
+    return recipe.name.toLowerCase().includes(query.toLowerCase());
+}
+
+function renderRecipes(recipes) {
+    let html = "";
+
+    for (let recipe of recipes) {
+        html += `
         <div class="card">
             <img src="${recipe.image}" alt="" class="card-img">
             <p class="card-title">${recipe.name}</p>
@@ -46,8 +51,19 @@ for (let i = 0; i<30; i++) {
             </div>
         </div>
     `;
+    }
+
+    cards_section.innerHTML = html || '<p class="empty-state" role="status">No recipes found.</p>';
 }
-cards_section.innerHTML = html;
+
+renderRecipes(data);
+
+searchInput.addEventListener("input", (event) => {
+    let query = event.target.value.trim();
+    let filteredRecipes = query ? data.filter(recipe => recipeMatchesSearch(recipe, query)) : data;
+
+    renderRecipes(filteredRecipes);
+});
 
 document.getElementById('cards-section').addEventListener('click', (event) => {
     const button = event.target.closest('.favorite-button');
