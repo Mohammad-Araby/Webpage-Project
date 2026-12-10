@@ -18,7 +18,7 @@ body {
 }
 
 .search-sort {
-    display: flex;
+    display: grid;
     gap: 0.5rem;
     margin: 0.75rem 0;
 }
@@ -40,6 +40,40 @@ body {
 }
 
 .search-sort input[type="search"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.filter-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.5rem;
+}
+
+.filter-controls label {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.filter-controls select,
+.filter-controls input[type="number"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1.5px solid var(--border-input);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.filter-controls select:focus,
+.filter-controls input[type="number"]:focus {
     outline: none;
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-tint);

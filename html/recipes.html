@@ -29,13 +29,59 @@
         </div>
 
         <div class="search-sort">
-        <input
-            type="search"
-            id="recipe-search"
-            name="query"
-            placeholder="Search recipes by name, ingredient, or diet..."
-            autocomplete="off"
-        />
+            <input
+                type="search"
+                id="recipe-search"
+                name="query"
+                placeholder="Search recipes by name..."
+                autocomplete="off"
+            />
+
+            <div class="filter-controls">
+                <label>
+                    Category
+                    <select id="category-filter">
+                        <option value="">All categories</option>
+                        <option value="beef">Beef</option>
+                        <option value="chicken">Chicken</option>
+                        <option value="seafood">Seafood</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="dessert">Dessert</option>
+                    </select>
+                </label>
+
+                <label>
+                    Dietary preference
+                    <select id="diet-filter">
+                        <option value="">Any diet</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </label>
+
+                <label>
+                    Max preparation time (minutes)
+                    <input id="prep-time-filter" type="number" min="0" placeholder="Any">
+                </label>
+
+                <label>
+                    Max calories
+                    <input id="calories-filter" type="number" min="0" placeholder="Any">
+                </label>
+
+                <label>
+                    Sort by
+                    <select id="sort-filter">
+                        <option value="">No sorting</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="calories-asc">Calories (low to high)</option>
+                        <option value="calories-desc">Calories (high to low)</option>
+                        <option value="prep-asc">Preparation time (low to high)</option>
+                        <option value="prep-desc">Preparation time (high to low)</option>
+                    </select>
+                </label>
+            </div>
         </div>
 
         <div class="cards-section" id="cards-section">
