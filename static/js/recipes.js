@@ -44,8 +44,7 @@ function recipeText(recipe) {
         recipe.name,
         recipe.cuisine,
         ...(recipe.ingredients || []),
-        ...(recipe.tags || []),
-        ...(recipe.mealType || [])
+        ...(recipe.tags || [])
     ].join(" ").toLowerCase();
 }
 
@@ -56,8 +55,7 @@ function isVegetarian(recipe) {
         "salmon", "tuna", "crab", "lobster", "squid", "anchovy", "seafood"
     ];
 
-    let ingredients = recipeText(recipe).split(/\W+/);
-    return !nonVegetarianIngredients.some(item => ingredients.includes(item));
+    return !nonVegetarianIngredients.some(item => recipeText(recipe).includes(item));
 }
 
 function isVegan(recipe) {
@@ -66,16 +64,15 @@ function isVegan(recipe) {
         "honey", "gelatin", "whey"
     ];
 
-    let ingredients = recipeText(recipe).split(/\W+/);
     return isVegetarian(recipe)
-        && !animalProducts.some(item => ingredients.includes(item));
+        && !animalProducts.some(item => recipeText(recipe).includes(item));
 }
 
 function matchesCategory(recipe, category) {
     if (!category) return true;
     if (category === "vegetarian") return isVegetarian(recipe);
 
-    let text = recipeText(recipe).split(/\W+/);
+    let text = recipeText(recipe);
     let categoryTerms = {
         beef: ["beef"],
         chicken: ["chicken"],
@@ -151,7 +148,7 @@ function renderRecipes(recipes) {
             <p class="card-description">${shortDescription(recipe)}</p>
             <p class="card-calories">${recipe.caloriesPerServing} cal</p>
             <div class="card-actions">
-            <button class="card-button">View Details</button>
+            <a class="card-button" href="recipe-details.html?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
             <button class="favorite-button" type="button" data-id="${recipe.id}" id="">Save</button>
             </div>
         </div>

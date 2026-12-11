@@ -1,0 +1,224 @@
+.recipe-details {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.recipe-hero,
+.recipe-section {
+    box-sizing: border-box;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.recipe-heading {
+    margin: 1rem 0;
+}
+
+.recipe-heading h1 {
+    margin: 0.25rem 0;
+    color: var(--text);
+    font-size: clamp(1.75rem, 7vw, 3rem);
+    line-height: 1.1;
+}
+
+.recipe-category {
+    display: inline-block;
+    margin: 0;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.recipe-description {
+    margin: 0.75rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.image-gallery {
+    display: block;
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.gallery-image {
+    display: block;
+    width: 100%;
+    max-height: 22rem;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    background: var(--surface-alt);
+}
+
+.recipe-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+}
+
+.recipe-info div {
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: var(--surface-alt);
+}
+
+.recipe-info dt {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.recipe-info dd {
+    margin: 0.2rem 0 0;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.recipe-section h2 {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-size: 1.35rem;
+}
+
+.recipe-section:last-child {
+    grid-column: 1 / -1;
+}
+
+.ingredient-list,
+.instruction-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ingredient-list {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.ingredient-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.ingredient-list input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--accent);
+}
+
+.ingredient-list input:checked + span {
+    color: var(--text-soft);
+    text-decoration: line-through;
+}
+
+.instruction-list {
+    counter-reset: steps;
+}
+
+.instruction-list li {
+    counter-increment: steps;
+    position: relative;
+    margin-left: 2.5rem;
+    padding: 0 0 1.25rem 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.instruction-list li::before {
+    content: counter(steps);
+    position: absolute;
+    top: -0.1rem;
+    left: -2.5rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.nutrition-item {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--surface-alt);
+}
+
+.nutrition-item dt {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.nutrition-item dd {
+    margin: 0.25rem 0 0;
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.nutrition-note {
+    margin: 1rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+}
+
+.loading-state,
+.error-state {
+    margin: 2rem 0;
+    padding: 2rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.error-state {
+    border-color: #fecaca;
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+@media (min-width: 700px) {
+    .recipe-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recipe-hero {
+        grid-column: 1 / -1;
+    }
+
+    .recipe-section {
+        padding: 1.5rem;
+    }
+
+    .recipe-info {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nutrition-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
