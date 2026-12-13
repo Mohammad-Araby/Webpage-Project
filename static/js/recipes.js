@@ -1,4 +1,4 @@
-let cards_section = document.getElementById("cards-section");
+let cardsSection = document.getElementById("cards-section");
 let searchInput = document.getElementById("recipe-search");
 let categoryFilter = document.getElementById("category-filter");
 let dietFilter = document.getElementById("diet-filter");
@@ -6,37 +6,33 @@ let prepTimeFilter = document.getElementById("prep-time-filter");
 let caloriesFilter = document.getElementById("calories-filter");
 let sortFilter = document.getElementById("sort-filter");
 
-function shortDescription(recipe) {
-    let text = recipe.description || (recipe.instructions && recipe.instructions[0]) || "";
-    return text;
+let allRecipes = [];
+
+async function fetchRecipes() {
+    let response = await fetch("https://dummyjson.com/recipes");
+    if (!response.ok) {
+        throw new Error("Request failed with status " + response.status);
+    }
+    let result = await response.json();
+    return result.recipes.slice(0, 30);
 }
 
-async function fecthData() {
-    let res = await fetch('https://dummyjson.com/recipes');
-    let temp = await res.json();
-    return temp.recipes
+function getFavorites() {
+    return JSON.parse(localStorage.getItem("favorites")) || [];
 }
 
 function addToFavorites(id) {
-    let storage = JSON.parse(localStorage.getItem('favorites')) || [];
+    let favorites = getFavorites();
 
-    storage.push(id);
-
-    localStorage.setItem('favorites', JSON.stringify(storage));
+    if (!favorites.includes(id)) {
+        favorites.push(id);
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+    }
 }
 
 function removeFromFavorites(id) {
-    let storage = JSON.parse(localStorage.getItem('favorites')) || [];
-
-    storage = storage.filter(temp => temp !== id);
-
-    localStorage.setItem('favorites', JSON.stringify(storage));
-}
-
-let data = (await fecthData()).slice(0, 30);
-
-function recipeMatchesSearch(recipe, query) {
-    return recipe.name.toLowerCase().includes(query.toLowerCase());
+    let favorites = getFavorites().filter(savedId => savedId !== id);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
 }
 
 function recipeText(recipe) {
@@ -44,121 +40,139 @@ function recipeText(recipe) {
         recipe.name,
         recipe.cuisine,
         ...(recipe.ingredients || []),
-        ...(recipe.tags || [])
+        ...(recipe.tags || []),
+        ...(recipe.mealType || [])
     ].join(" ").toLowerCase();
 }
 
-function isVegetarian(recipe) {
-    let nonVegetarianIngredients = [
-        "beef", "chicken", "pork", "bacon", "ham", "sausage", "lamb",
-        "turkey", "duck", "veal", "mutton", "fish", "shrimp", "prawn",
-        "salmon", "tuna", "crab", "lobster", "squid", "anchovy", "seafood"
-    ];
+function containsAny(text, words) {
+    return words.some(word => new RegExp("\\b" + word + "s?\\b").test(text));
+}
 
-    return !nonVegetarianIngredients.some(item => recipeText(recipe).includes(item));
+let meatAndFish = [
+    "beef", "chicken", "pork", "bacon", "ham", "sausage", "lamb",
+    "turkey", "duck", "veal", "mutton", "fish", "shrimp", "prawn",
+    "salmon", "tuna", "crab", "lobster", "squid", "anchovy", "anchovies", "seafood"
+];
+
+let animalProducts = [
+    "milk", "cream", "butter", "cheese", "yogurt", "egg",
+    "honey", "gelatin", "whey"
+];
+
+function isVegetarian(recipe) {
+    return !containsAny(recipeText(recipe), meatAndFish);
 }
 
 function isVegan(recipe) {
-    let animalProducts = [
-        "milk", "cream", "butter", "cheese", "yogurt", "egg",
-        "honey", "gelatin", "whey"
-    ];
+    return isVegetarian(recipe) && !containsAny(recipeText(recipe), animalProducts);
+}
 
-    return isVegetarian(recipe)
-        && !animalProducts.some(item => recipeText(recipe).includes(item));
+function matchesSearch(recipe, query) {
+    return recipe.name.toLowerCase().includes(query.toLowerCase());
 }
 
 function matchesCategory(recipe, category) {
-    if (!category) return true;
+    if (!category) return true; // "All categories"
     if (category === "vegetarian") return isVegetarian(recipe);
 
-    let text = recipeText(recipe);
-    let categoryTerms = {
+    let categoryWords = {
         beef: ["beef"],
         chicken: ["chicken"],
-        seafood: ["fish", "shrimp", "prawn", "salmon", "tuna", "crab", "lobster", "squid", "anchovy", "seafood"],
+        seafood: ["fish", "shrimp", "prawn", "salmon", "tuna", "crab", "lobster", "squid", "anchovy", "anchovies", "seafood"],
         dessert: ["dessert"]
     };
 
-    return categoryTerms[category].some(term => text.includes(term));
+    return containsAny(recipeText(recipe), categoryWords[category]);
 }
 
 function matchesDiet(recipe, diet) {
-    if (!diet) return true;
+    if (!diet) return true; // "Any diet"
     if (diet === "vegan") return isVegan(recipe);
     return isVegetarian(recipe);
 }
 
-function hasMaximum(recipe, field, maximum) {
+function isWithinMaximum(recipe, field, maximum) {
     if (!maximum) return true;
 
     let value = Number(recipe[field]);
     return Number.isFinite(value) && value <= Number(maximum);
 }
 
-function sortRecipes(recipes, sort) {
-    if (!sort) return recipes;
+function sortRecipes(recipes, sortValue) {
+    if (!sortValue) return recipes;
 
-    let [field, direction] = sort.split("-");
+    let [field, direction] = sortValue.split("-");
     let multiplier = direction === "desc" ? -1 : 1;
 
-    return recipes.sort((first, second) => {
+    let numberFields = {
+        calories: "caloriesPerServing",
+        prep: "prepTimeMinutes"
+    };
+
+    return [...recipes].sort((first, second) => {
         if (field === "name") {
             return first.name.localeCompare(second.name) * multiplier;
         }
 
-        let firstValue = Number(first[field === "prep" ? "prepTimeMinutes" : "caloriesPerServing"]);
-        let secondValue = Number(second[field === "prep" ? "prepTimeMinutes" : "caloriesPerServing"]);
-        let firstIsAvailable = Number.isFinite(firstValue);
-        let secondIsAvailable = Number.isFinite(secondValue);
+        let firstValue = Number(first[numberFields[field]]);
+        let secondValue = Number(second[numberFields[field]]);
 
-        if (!firstIsAvailable) return 1;
-        if (!secondIsAvailable) return -1;
+        if (!Number.isFinite(firstValue)) return 1;
+        if (!Number.isFinite(secondValue)) return -1;
+
         return (firstValue - secondValue) * multiplier;
     });
+}
+
+function shortDescription(recipe) {
+    return recipe.description || (recipe.instructions && recipe.instructions[0]) || "";
+}
+
+function renderRecipes(recipes) {
+    let favorites = getFavorites();
+    let html = "";
+
+    for (let recipe of recipes) {
+        let isFavorite = favorites.includes(String(recipe.id));
+        let category = recipe.mealType ? recipe.mealType[0] : "";
+
+        html += `
+        <div class="card">
+            <img src="${recipe.image}" alt="${recipe.name}" class="card-img">
+            <p class="card-title">${recipe.name}</p>
+            <p class="card-category">${category}</p>
+            <p class="card-description">${shortDescription(recipe)}</p>
+            <p class="card-calories">${recipe.caloriesPerServing} cal</p>
+            <div class="card-actions">
+                <a class="card-button" href="recipe-details.html?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
+                <button class="favorite-button ${isFavorite ? "is-favorite" : ""}" type="button"
+                        data-id="${recipe.id}" aria-pressed="${isFavorite}">${isFavorite ? "Added" : "Save"}</button>
+            </div>
+        </div>
+        `;
+    }
+
+    cardsSection.innerHTML = html || '<p class="empty-state" role="status">No recipes found.</p>';
 }
 
 function applyFiltersAndSort() {
     let query = searchInput.value.trim();
     let category = categoryFilter.value;
     let diet = dietFilter.value;
-    let maximumPrepTime = prepTimeFilter.value;
-    let maximumCalories = caloriesFilter.value;
+    let maxPrepTime = prepTimeFilter.value;
+    let maxCalories = caloriesFilter.value;
 
-    let filteredRecipes = data.filter(recipe =>
-        (!query || recipeMatchesSearch(recipe, query))
+    let filtered = allRecipes.filter(recipe =>
+        (!query || matchesSearch(recipe, query))
         && matchesCategory(recipe, category)
         && matchesDiet(recipe, diet)
-        && hasMaximum(recipe, "prepTimeMinutes", maximumPrepTime)
-        && hasMaximum(recipe, "caloriesPerServing", maximumCalories)
+        && isWithinMaximum(recipe, "prepTimeMinutes", maxPrepTime)
+        && isWithinMaximum(recipe, "caloriesPerServing", maxCalories)
     );
 
-    renderRecipes(sortRecipes(filteredRecipes, sortFilter.value));
+    renderRecipes(sortRecipes(filtered, sortFilter.value));
 }
-
-function renderRecipes(recipes) {
-    let html = "";
-
-    for (let recipe of recipes) {
-        html += `
-        <div class="card">
-            <img src="${recipe.image}" alt="" class="card-img">
-            <p class="card-title">${recipe.name}</p>
-            <p class="card-category">${recipe.mealType && recipe.mealType[0]}</p>
-            <p class="card-description">${shortDescription(recipe)}</p>
-            <p class="card-calories">${recipe.caloriesPerServing} cal</p>
-            <div class="card-actions">
-            <a class="card-button" href="recipe-details.html?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
-            <button class="favorite-button" type="button" data-id="${recipe.id}" id="">Save</button>
-            </div>
-        </div>
-    `;
-    }
-
-    cards_section.innerHTML = html || '<p class="empty-state" role="status">No recipes found.</p>';
-}
-
-applyFiltersAndSort();
 
 searchInput.addEventListener("input", applyFiltersAndSort);
 categoryFilter.addEventListener("change", applyFiltersAndSort);
@@ -167,18 +181,34 @@ prepTimeFilter.addEventListener("input", applyFiltersAndSort);
 caloriesFilter.addEventListener("input", applyFiltersAndSort);
 sortFilter.addEventListener("change", applyFiltersAndSort);
 
-document.getElementById('cards-section').addEventListener('click', (event) => {
-    const button = event.target.closest('.favorite-button');
+cardsSection.addEventListener("click", (event) => {
+    let button = event.target.closest(".favorite-button");
     if (!button) return;
 
-    if (button.textContent == 'Save') {
-        button.textContent = 'Added';
-        addToFavorites(button.dataset.id);
-        button.classList.add("is-favorite");
+    let id = button.dataset.id;
+
+    let isFavorite = button.classList.toggle("is-favorite");
+
+    button.textContent = isFavorite ? "Added" : "Save";
+    button.setAttribute("aria-pressed", isFavorite);
+
+    if (isFavorite) {
+        addToFavorites(id);
+    } else {
+        removeFromFavorites(id);
     }
-    else {
-        button.textContent = 'Save';
-        removeFromFavorites(button.dataset.id);
-        button.classList.remove("is-favorite");
+});
+
+async function init() {
+    try {
+        allRecipes = await fetchRecipes();
+    } catch (error) {
+        cardsSection.innerHTML =
+            '<p class="empty-state" role="alert">Recipes could not be loaded. Please try again.</p>';
+        return;
     }
-  });
+
+    applyFiltersAndSort();
+}
+
+init();
