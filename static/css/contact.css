@@ -213,7 +213,7 @@ main {
 }
 
 .radio-option:hover {
-    border-color: var(--text-tint);
+    border-color: var(--text-muted);
     background: var(--accent-bg);
 }
 
