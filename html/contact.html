@@ -30,11 +30,11 @@
 
                 <div class="team-grid">
                     <article class="team-card">
-                        <img src="../static/images/placeholder.webp" alt="Avatar for Member One">
+                        <img src="../static/images/najjar.webp" alt="Avatar for Member One">
                         <div>
                             <h3>Mohammad Najjar</h3>
                             <p class="team-role">JavaScript &amp; API Integration</p>
-                            <p class="team-bio">THATS WHY HES THE GOAT</p>
+                            <p class="team-bio">Handles API fetching, filtering, and interactive logic.</p>
                             <a href="mailto:moh20250049@std.psut.edu.jo">moh20250049@std.psut.edu.jo</a>
                         </div>
                     </article>
@@ -44,7 +44,7 @@
                         <div>
                             <h3>Mohammad Araby</h3>
                             <p class="team-role">UI Design &amp; Frontend Layout</p>
-                            <p class="team-bio">LEECHED OFF THE GOAT</p>
+                            <p class="team-bio">Focuses on page structure, responsive layouts, and visual styling.</p>
                             <a href="mailto:mhd20250141@std.psut.edu.jo">mhd20250141@std.psut.edu.jo</a>
                         </div>
                     </article>
@@ -61,7 +61,7 @@
 
                         <div class="field">
                             <label>Name
-                                <input type="text" id="name" nam="name" minlength="5" maxlength="67" placeholder="Full name" required>
+                                <input type="text" id="name" name="name" minlength="5" maxlength="25" placeholder="Full name" required>
                             </label>
                             <small class="error-msg" aria-live="polite"></small>
                         </div>
@@ -133,12 +133,26 @@
                 <fieldset class="form-section">
                     <legend>Your Message</legend>
                     <div class="field">
-                        <textarea id="message" name="message" rows="5" minlength="10" maxlength="1000" placeholder="Tell us what happened and how we can help!" required></textarea>
+                        <label>Message us!
+                            <textarea id="message" name="message" rows="5" minlength="10" maxlength="1000" placeholder="Tell us what happened and how we can help!" required></textarea>
+                        </label>
                         <small class="error-msg" aria-live="polite"></small>
                     </div>
                 </fieldset>
                 <button type="submit" class="submit-btn">Submit form</button>
                 </form>
+            </section>
+
+            <section id="reach-us" class="page-section" aria-labelledby="reach-us-heading">
+                <h2 id="reach-us-heading">How to Reach Us?</h2>
+                <p class="section-intro">Find us in Al Rawabi, Amman, Jordan.</p>
+                <div class="map-wrapper">
+                    <iframe
+                        title="Map showing Recipe Explorer location in Al Rawabi, Amman, Jordan"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=35.8380%2C32.0030%2C35.8580%2C32.0170&amp;layer=mapnik&amp;marker=32.0100%2C35.8480"
+                        loading="lazy"
+                    </iframe>
+                </div>
             </section>
         </main>
         <footer class="site-footer">
