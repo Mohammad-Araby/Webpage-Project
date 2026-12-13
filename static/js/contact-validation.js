@@ -29,9 +29,14 @@ function setError(input, message) {
 // field validators
 function validateName() {
     const value = fields.name.value.trim();
+    const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+
     if (!value) return setError(fields.name, 'Name is required.');
     if (value.length < 5 || value.length > 25) {
         return setError(fields.name, 'Name must be between 5 and 25 characters.');
+    }
+    if (!namePattern.test(value)) {
+        return setError(fields.name, 'Name can only contain letters and single spaces.');
     }
     return setError(fields.name, '');
 }
