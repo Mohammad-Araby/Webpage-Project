@@ -73,7 +73,7 @@ function matchesSearch(recipe, query) {
 }
 
 function matchesCategory(recipe, category) {
-    if (!category) return true; // "All categories"
+    if (!category) return true;
     if (category === "vegetarian") return isVegetarian(recipe);
 
     let categoryWords = {
@@ -87,7 +87,7 @@ function matchesCategory(recipe, category) {
 }
 
 function matchesDiet(recipe, diet) {
-    if (!diet) return true; // "Any diet"
+    if (!diet) return true;
     if (diet === "vegan") return isVegan(recipe);
     return isVegetarian(recipe);
 }
