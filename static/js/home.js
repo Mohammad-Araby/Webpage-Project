@@ -6,7 +6,7 @@ let allRecipes = [];
 
 async function getRecipes() {
     if (allRecipes.length === 0) {
-        let response = await fetch("https://dummyjson.com/recipes?limit=0");
+        let response = await fetch("https://dummyjson.com/recipes");
         if (!response.ok) {
             throw new Error("Request failed with status " + response.status);
         }
