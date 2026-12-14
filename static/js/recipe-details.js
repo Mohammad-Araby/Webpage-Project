@@ -1,5 +1,5 @@
 let detailsContainer = document.getElementById("recipe-details");
-let recipeId = new URLSearchParams(window.location.search).get("id");
+let recipeId = new URLSearchParams(window.location.search).get("id") || "1";
 
 function getFavorites() {
     return JSON.parse(localStorage.getItem("favorites")) || [];
@@ -28,6 +28,25 @@ function getNutritionValues(recipe) {
     };
 }
 
+function getFixedQuantity(index) {
+    let quantities = [2, 1, 1, 2, 1, 1];
+    return quantities[index % quantities.length];
+}
+
+function formatQuantity(quantity) {
+    return Number(quantity.toFixed(2));
+}
+
+function updateIngredientQuantities(recipe, servings) {
+    let ingredientNames = document.querySelectorAll("[data-ingredient-index]");
+
+    ingredientNames.forEach(name => {
+        let index = Number(name.dataset.ingredientIndex);
+        let quantity = getFixedQuantity(index) * servings;
+        name.textContent = formatQuantity(quantity) + " × " + recipe.ingredients[index];
+    });
+}
+
 function renderRecipe(recipe) {
     let ingredientsHtml = "";
     let instructionsHtml = "";
@@ -39,14 +58,15 @@ function renderRecipe(recipe) {
     let carbohydrates = Math.round(nutrition.carbohydrates);
     let fat = Math.round(nutrition.fat);
     let favorite = getFavorites().includes(String(recipe.id));
-    let defaultServings = Math.min(5, Math.max(1, servings));
 
     for (let i = 0; i < recipe.ingredients.length; i++) {
         ingredientsHtml += `
             <li>
                 <label>
                     <input type="checkbox">
-                    <span>${recipe.ingredients[i]}</span>
+                    <span data-ingredient-index="${i}">
+                        ${getFixedQuantity(i)} × ${recipe.ingredients[i]}
+                    </span>
                 </label>
             </li>
         `;
@@ -106,8 +126,7 @@ function renderRecipe(recipe) {
             <section class="recipe-section">
                 <h2>Nutrition Information</h2>
                 <dl class="nutrition-grid">
-                    <div class="nutrition-item"><dt>Total calories</dt><dd>${calories * servings} kcal</dd></div>
-                    <div class="nutrition-item"><dt>Calories per serving</dt><dd>${calories} kcal</dd></div>
+                    <div class="nutrition-item"><dt>Total calories</dt><dd>${calories} kcal</dd></div>
                     <div class="nutrition-item"><dt>Protein</dt><dd>${protein} g</dd></div>
                     <div class="nutrition-item"><dt>Carbohydrates</dt><dd>${carbohydrates} g</dd></div>
                     <div class="nutrition-item"><dt>Fat</dt><dd>${fat} g</dd></div>
@@ -116,11 +135,11 @@ function renderRecipe(recipe) {
                 <div class="nutrition-calculator">
                     <label for="servings-select">Number of servings</label>
                     <select id="servings-select">
-                        <option value="1" ${defaultServings === 1 ? "selected" : ""}>1 serving</option>
-                        <option value="2" ${defaultServings === 2 ? "selected" : ""}>2 servings</option>
-                        <option value="3" ${defaultServings === 3 ? "selected" : ""}>3 servings</option>
-                        <option value="4" ${defaultServings === 4 ? "selected" : ""}>4 servings</option>
-                        <option value="5" ${defaultServings === 5 ? "selected" : ""}>5 servings</option>
+                        <option value="1" selected>1 serving</option>
+                        <option value="2">2 servings</option>
+                        <option value="3">3 servings</option>
+                        <option value="4">4 servings</option>
+                        <option value="5">5 servings</option>
                     </select>
                     <button id="calculate-nutrition-button" class="recipe-action-button" type="button">
                         Calculate Nutrition
@@ -137,10 +156,10 @@ function calculateNutrition(recipe) {
     let nutritionGrid = document.querySelector(".nutrition-grid");
     let status = document.getElementById("nutrition-status");
     let nutrition = getNutritionValues(recipe);
+    updateIngredientQuantities(recipe, servings);
 
     nutritionGrid.innerHTML = `
         <div class="nutrition-item"><dt>Total calories</dt><dd>${Math.round(nutrition.calories * servings)} kcal</dd></div>
-        <div class="nutrition-item"><dt>Calories per serving</dt><dd>${Math.round(nutrition.calories)} kcal</dd></div>
         <div class="nutrition-item"><dt>Total protein</dt><dd>${Math.round(nutrition.protein * servings)} g</dd></div>
         <div class="nutrition-item"><dt>Total carbohydrates</dt><dd>${Math.round(nutrition.carbohydrates * servings)} g</dd></div>
         <div class="nutrition-item"><dt>Total fat</dt><dd>${Math.round(nutrition.fat * servings)} g</dd></div>
@@ -151,6 +170,8 @@ function calculateNutrition(recipe) {
 function attachRecipeActions(recipe) {
     let favoriteButton = document.getElementById("favorite-button");
     let calculateButton = document.getElementById("calculate-nutrition-button");
+    let servingsSelect = document.getElementById("servings-select");
+    let ingredientCheckboxes = document.querySelectorAll(".ingredient-list input");
 
     favoriteButton.addEventListener("click", () => {
         let isFavorite = toggleFavorite(recipe.id);
@@ -159,6 +180,20 @@ function attachRecipeActions(recipe) {
     });
 
     calculateButton.addEventListener("click", () => calculateNutrition(recipe));
+
+    updateIngredientQuantities(recipe, Number(servingsSelect.value));
+
+    ingredientCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", () => {
+            let ingredientName = checkbox.nextElementSibling;
+
+            if (checkbox.checked) {
+                ingredientName.classList.add("is-checked");
+            } else {
+                ingredientName.classList.remove("is-checked");
+            }
+        });
+    });
 }
 
 async function loadRecipe() {

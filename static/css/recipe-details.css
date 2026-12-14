@@ -172,7 +172,7 @@
     accent-color: var(--accent);
 }
 
-.ingredient-list input:checked + span {
+.ingredient-list .is-checked {
     color: var(--text-soft);
     text-decoration: line-through;
 }

@@ -141,7 +141,7 @@ function renderRecipes(recipes) {
             <div class="card-actions">
                 <a class="card-button" href="recipe-details.html?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
                 <button class="favorite-button ${isFavorite ? "is-favorite" : ""}" type="button"
-                        data-id="${recipe.id}" aria-pressed="${isFavorite}">${isFavorite ? "Added" : "Save"}</button>
+                        data-id="${recipe.id}" aria-pressed="${isFavorite}">${isFavorite ? "Added to Favorites" : "Add to Favorites"}</button>
             </div>
         </div>
         `;
@@ -183,7 +183,7 @@ cardsSection.addEventListener("click", (event) => {
 
     let isFavorite = button.classList.toggle("is-favorite");
 
-    button.textContent = isFavorite ? "Added" : "Save";
+    button.textContent = isFavorite ? "Added to Favorites" : "Add to Favorites";
     button.setAttribute("aria-pressed", isFavorite);
 
     toggleFavorite(id);
