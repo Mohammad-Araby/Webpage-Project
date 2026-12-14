@@ -1,4 +1,5 @@
 let nutritionGrid = document.getElementById("nutrition-grid");
+let reloadRecipesButton = document.getElementById("reload-recipes-button");
 
 function createNutritionCard(recipe) {
     let card = document.createElement("article");
@@ -69,6 +70,7 @@ function getRandomRecipes(recipes, count) {
 }
 
 async function loadNutritionData() {
+    reloadRecipesButton.disabled = true;
     nutritionGrid.replaceChildren();
 
     try {
@@ -88,7 +90,10 @@ async function loadNutritionData() {
             "Nutrition data could not be loaded. Check your connection and try again.";
         nutritionGrid.appendChild(errorState);
         console.error(error);
+    } finally {
+        reloadRecipesButton.disabled = false;
     }
 }
 
+reloadRecipesButton.addEventListener("click", loadNutritionData);
 loadNutritionData();

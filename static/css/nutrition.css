@@ -49,12 +49,33 @@ main {
     line-height: 1.6;
 }
 
-.api-data {
-    margin-top: 1.25rem;
+.reload-recipes-button {
+    padding: 0.75rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.api-data h2 {
-    font-size: 1.45rem;
+.reload-recipes-button:hover {
+    background: var(--accent-dark);
+}
+
+.reload-recipes-button:focus-visible {
+    outline: 3px solid var(--accent-tint);
+    outline-offset: 3px;
+}
+
+.reload-recipes-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.api-data {
+    margin-top: 1.25rem;
 }
 
 .nutrition-grid {
@@ -74,44 +95,69 @@ main {
 }
 
 .nutrition-card {
-    overflow: hidden;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 4.75rem auto 1fr;
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    column-gap: 0.85rem;
+    row-gap: 0.2rem;
+    padding: 0.85rem;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 20px;
     background: var(--surface);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 .nutrition-card img {
+    grid-column: 1;
+    grid-row: 1 / 3;
     display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
+    width: 4.75rem;
+    height: 4.75rem;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+    border-radius: 12px;
     background: var(--surface-alt);
 }
 
 .nutrition-card-content {
-    padding: 1rem;
+    display: contents;
 }
 
 .nutrition-card h3 {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
     margin: 0;
     color: var(--text);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
 }
 
 .calorie-value {
-    margin: 0.35rem 0 0.85rem;
-    color: var(--accent-dark);
-    font-weight: 700;
+    grid-column: 2 / -1;
+    grid-row: 2;
+    align-self: start;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
 }
 
 .ingredient-label {
-    margin: 0 0 0.35rem;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0.55rem 0 0.35rem;
     color: var(--text-muted);
     font-size: 0.85rem;
     font-weight: 700;
 }
 
 .ingredient-list {
+    grid-column: 1 / -1;
+    grid-row: 4;
     margin: 0;
     padding-left: 1.15rem;
     color: var(--text-muted);
@@ -128,6 +174,50 @@ main {
 
     .nutrition-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nutrition-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .nutrition-card:hover {
+        transform: scale(1.02) translateY(-8px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .nutrition-card img {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 15px;
+    }
+
+    .nutrition-card-content {
+        display: block;
+    }
+
+    .nutrition-card h3 {
+        margin: 0.75rem 0 0;
+        font-size: 1.25rem;
+        line-height: normal;
+    }
+
+    .calorie-value {
+        margin: 0.4rem 0 0.75rem;
+        color: var(--text);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .ingredient-label {
+        margin: 0 0 0.35rem;
     }
 }
 
