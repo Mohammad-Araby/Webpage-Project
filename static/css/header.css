@@ -181,7 +181,7 @@ header nav a[aria-current="page"] {
 }
 
 /* media queries */
-@media (min-width: 600px) {
+@media (min-width: 700px) {
     header h1 {
         font-size: 1.6rem;
         white-space: nowrap;
@@ -207,14 +207,28 @@ header nav a[aria-current="page"] {
     .footer-contact .footer-dot {
         display: inline;
     }
-
-}
-
-@media (min-width: 600px) {
     .footer-inner {
         flex-direction: row;
         justify-content: space-between;
         text-align: left;
+    }
+    header nav {
+        position: static;
+        justify-content: flex-start;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+    header nav a {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
+}
+
+@media (min-width: 900px) {
+    header nav a {
+        font-size: 1rem;
     }
 }
 
@@ -223,17 +237,6 @@ header nav a[aria-current="page"] {
         padding-bottom: 0;
     }
 
-    header nav {
-        position: static;
-        justify-content: flex-start;
-        padding: 0;
-        background: none;
-        box-shadow: none;
-    }
-
-    header nav a {
-        padding: 0.6rem 0.5rem;
-    }
     .site-footer {
         margin-bottom: 0;
     }
