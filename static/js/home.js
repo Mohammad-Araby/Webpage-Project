@@ -14,18 +14,18 @@ async function openRandomRecipe() {
     window.location.href = "recipe-details.html?id=" + result.recipes[randomIndex].id;
 }
 
-async function loadRandomRecipes() {
+async function loadFeaturedRecipes() {
     let response = await fetch("https://dummyjson.com/recipes");
     let result = await response.json();
-    let selectedIndexes = new Set();
-
-    while (selectedIndexes.size < 3) {
-        selectedIndexes.add(Math.floor(Math.random() * result.recipes.length));
-    }
-
-    let featuredRecipes = Array.from(selectedIndexes, index => result.recipes[index]);
-    let recipeOfDay = featuredRecipes[
-        Math.floor(Math.random() * featuredRecipes.length)
+    let day = new Date().getDate();
+    let recipeIndex = day % 30;
+    let previousIndex = (recipeIndex - 1 + 30) % 30;
+    let nextIndex = (recipeIndex + 1) % 30;
+    let recipeOfDay = result.recipes[recipeIndex];
+    let featuredRecipes = [
+        result.recipes[nextIndex],
+        result.recipes[previousIndex],
+        recipeOfDay
     ];
 
     randomRecipeCards.innerHTML = featuredRecipes.map(createRecipeCard).join("");
@@ -80,4 +80,4 @@ function createRecipeCard(recipe) {
 }
 
 randomMealButton.addEventListener("click", openRandomRecipe);
-loadRandomRecipes();
+loadFeaturedRecipes();
