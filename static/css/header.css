@@ -210,7 +210,7 @@ header nav a[aria-current="page"] {
 
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
     .footer-inner {
         flex-direction: row;
         justify-content: space-between;
