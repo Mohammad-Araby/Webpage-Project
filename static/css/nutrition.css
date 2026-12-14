@@ -1,0 +1,138 @@
+body {
+    background: var(--surface-alt);
+}
+
+main {
+    max-width: 72rem;
+    margin: 1.25rem auto 0;
+}
+
+.nutrition-intro,
+.api-data {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nutrition-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.35rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nutrition-intro h2,
+.api-data h2 {
+    margin: 0;
+    color: var(--text);
+}
+
+.nutrition-intro h2 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.nutrition-intro p:not(.eyebrow) {
+    max-width: 46rem;
+    margin: 0.65rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.api-data {
+    margin-top: 1.25rem;
+}
+
+.api-data h2 {
+    font-size: 1.45rem;
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.error-state {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--error);
+    border-radius: 16px;
+    color: var(--error);
+    text-align: center;
+}
+
+.nutrition-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.nutrition-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-alt);
+}
+
+.nutrition-card-content {
+    padding: 1rem;
+}
+
+.nutrition-card h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.calorie-value {
+    margin: 0.35rem 0 0.85rem;
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+.ingredient-label {
+    margin: 0 0 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.ingredient-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+@media (min-width: 600px) {
+    .nutrition-intro {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nutrition-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    .nutrition-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
