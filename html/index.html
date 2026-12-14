@@ -5,7 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Recipe Explorer | Home</title>
         <link rel="stylesheet" href="../static/css/header.css">
+        <link rel="stylesheet" href="../static/css/recipes.css">
         <link rel="stylesheet" href="../static/css/home.css">
+        <script src="../static/js/home.js" defer></script>
     </head>
     <body>
         <header>
@@ -22,7 +24,7 @@
         </header>
         <main>
         <section class="hero" aria-labelledby="hero-title">
-            <img class="hero-img" src="../static/images/hero.webp"
+            <img class="hero-img" src="../static/images/banner.jpg"
                 alt="A table spread with colorful home-cooked dishes">
             <div class="hero-content">
                 <h2 id="hero-title">Find your next favorite meal</h2>
@@ -35,6 +37,16 @@
                     </button>
                 </div>
             </div>
+        </section>
+
+        <section class="recipe-of-day" aria-labelledby="recipe-of-day-heading">
+            <h2 id="recipe-of-day-heading">Recipe of the Day</h2>
+            <div class="cards-section" id="recipe-of-day-card"></div>
+        </section>
+
+        <section class="random-recipes" aria-labelledby="random-recipes-heading">
+            <h2 id="random-recipes-heading">Featured Recipes</h2>
+            <div class="cards-section" id="random-recipes-cards"></div>
         </section>
         </main>
         <footer class="site-footer">
