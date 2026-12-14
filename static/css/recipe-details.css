@@ -70,7 +70,7 @@
     margin: 1rem 0;
 }
 
-.recipe-heading h1 {
+.recipe-heading h1, .recipe-heading h3 {
     margin: 0.25rem 0;
     color: var(--text);
     font-size: clamp(1.75rem, 7vw, 3rem);

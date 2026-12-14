@@ -164,6 +164,13 @@ body {
     font-size: 0.85rem;
     line-height: 1.4;
 }
+.home-section h2 {
+    margin: 2rem 0 0.75rem;
+}
+
+.recipe-heading .recipe-action-button {
+    margin-top: 1rem;
+}
 
 /* media queries */
 @media (min-width: 600px) {
