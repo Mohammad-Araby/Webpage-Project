@@ -10,9 +10,6 @@ let allRecipes = [];
 
 async function fetchRecipes() {
     let response = await fetch("https://dummyjson.com/recipes");
-    if (!response.ok) {
-        throw new Error("Request failed with status " + response.status);
-    }
     let result = await response.json();
     return result.recipes.slice(0, 30);
 }
@@ -21,18 +18,15 @@ function getFavorites() {
     return JSON.parse(localStorage.getItem("favorites")) || [];
 }
 
-function addToFavorites(id) {
+function toggleFavorite(id) {
     let favorites = getFavorites();
+    let isFavorite = favorites.includes(id);
 
-    if (!favorites.includes(id)) {
-        favorites.push(id);
-        localStorage.setItem("favorites", JSON.stringify(favorites));
-    }
-}
-
-function removeFromFavorites(id) {
-    let favorites = getFavorites().filter(savedId => savedId !== id);
+    favorites = isFavorite
+        ? favorites.filter(savedId => savedId !== id)
+        : [...favorites, id];
     localStorage.setItem("favorites", JSON.stringify(favorites));
+    return !isFavorite;
 }
 
 function recipeText(recipe) {
@@ -192,22 +186,11 @@ cardsSection.addEventListener("click", (event) => {
     button.textContent = isFavorite ? "Added" : "Save";
     button.setAttribute("aria-pressed", isFavorite);
 
-    if (isFavorite) {
-        addToFavorites(id);
-    } else {
-        removeFromFavorites(id);
-    }
+    toggleFavorite(id);
 });
 
 async function init() {
-    try {
-        allRecipes = await fetchRecipes();
-    } catch (error) {
-        cardsSection.innerHTML =
-            '<p class="empty-state" role="alert">Recipes could not be loaded. Please try again.</p>';
-        return;
-    }
-
+    allRecipes = await fetchRecipes();
     applyFiltersAndSort();
 }
 

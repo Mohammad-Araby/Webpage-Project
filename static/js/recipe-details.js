@@ -2,12 +2,7 @@ let detailsContainer = document.getElementById("recipe-details");
 let recipeId = new URLSearchParams(window.location.search).get("id");
 
 function getFavorites() {
-    try {
-        let favorites = JSON.parse(localStorage.getItem("favorites"));
-        return Array.isArray(favorites) ? favorites : [];
-    } catch (error) {
-        return [];
-    }
+    return JSON.parse(localStorage.getItem("favorites")) || [];
 }
 
 function toggleFavorite(id) {
@@ -173,17 +168,12 @@ async function loadRecipe() {
         return;
     }
 
-    try {
-        let response = await fetch("https://dummyjson.com/recipes/" + recipeId);
-        let recipe = await response.json();
+    let response = await fetch("https://dummyjson.com/recipes/" + recipeId);
+    let recipe = await response.json();
 
-        document.title = recipe.name + " | Recipe Explorer";
-        renderRecipe(recipe);
-        attachRecipeActions(recipe);
-    } catch (error) {
-        detailsContainer.innerHTML =
-            '<p class="error-state">This recipe could not be loaded. Please try again.</p>';
-    }
+    document.title = recipe.name + " | Recipe Explorer";
+    renderRecipe(recipe);
+    attachRecipeActions(recipe);
 }
 
 loadRecipe();

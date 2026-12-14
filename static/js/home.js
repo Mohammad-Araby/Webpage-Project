@@ -7,56 +7,36 @@ let allRecipes = [];
 async function getRecipes() {
     if (allRecipes.length === 0) {
         let response = await fetch("https://dummyjson.com/recipes");
-        if (!response.ok) {
-            throw new Error("Request failed with status " + response.status);
-        }
         let result = await response.json();
         allRecipes = result.recipes;
     }
     return allRecipes;
 }
 
-function shortDescription(recipe) {
-    return recipe.description || (recipe.instructions && recipe.instructions[0]) || "";
-}
-
 async function openRandomRecipe() {
-    try {
-        let recipes = await getRecipes();
-        let randomIndex = Math.floor(Math.random() * recipes.length);
-
-        window.location.href = "recipe-details.html?id=" + recipes[randomIndex].id;
-    } catch (error) {
-        console.error(error);
-    }
+    let recipes = await getRecipes();
+    let randomIndex = Math.floor(Math.random() * recipes.length);
+    window.location.href = "recipe-details.html?id=" + recipes[randomIndex].id;
 }
 
-async function loadFeaturedRecipes() {
-    try {
-        let recipes = await getRecipes();
-        let day = new Date().getDate();
-        let recipeIndex = day % recipes.length;
-        let previousIndex = (recipeIndex - 1 + recipes.length) % recipes.length;
-        let nextIndex = (recipeIndex + 1) % recipes.length;
-        let recipeOfDay = recipes[recipeIndex];
-        let featuredRecipes = [
-            recipes[nextIndex],
-            recipes[previousIndex],
-            recipeOfDay
-        ];
+async function loadRecipeOfDay() {
+    let recipes = await getRecipes();
+    let recipeIndex = new Date().getDate() % recipes.length;
+    recipeOfDayCard.innerHTML = createRecipeOfDayCard(recipes[recipeIndex]);
 
-        randomRecipeCards.innerHTML = featuredRecipes.map(createRecipeCard).join("");
-        recipeOfDayCard.innerHTML = createRecipeOfDayCard(recipeOfDay);
-    } catch (error) {
-        let message = '<p class="empty-state" role="alert">Recipes could not be loaded. Please try again.</p>';
-        randomRecipeCards.innerHTML = message;
-        recipeOfDayCard.innerHTML = message;
-        console.error(error);
-    }
+    let previousIndex = (recipeIndex - 1 + recipes.length) % recipes.length;
+    let nextIndex = (recipeIndex + 1) % recipes.length;
+    let featuredRecipes = [
+        recipes[previousIndex],
+        recipes[recipeIndex],
+        recipes[nextIndex]
+    ];
+
+    randomRecipeCards.innerHTML = featuredRecipes.map(createRecipeCard).join("");
 }
 
 function createRecipeOfDayCard(recipe) {
-    let category = recipe.mealType ? recipe.mealType[0] : "Recipe";
+    let category = recipe.mealType[0];
 
     return `
         <div class="recipe-hero">
@@ -84,21 +64,23 @@ function createRecipeOfDayCard(recipe) {
 }
 
 function createRecipeCard(recipe) {
-    let category = recipe.mealType ? recipe.mealType[0] : "";
+    let category = recipe.mealType[0];
 
     return `
         <div class="card">
             <img src="${recipe.image}" alt="${recipe.name}" class="card-img">
             <p class="card-title">${recipe.name}</p>
             <p class="card-category">${category}</p>
-            <p class="card-description">${shortDescription(recipe)}</p>
+            <p class="card-description">${recipe.description || recipe.instructions[0]}</p>
             <p class="card-calories">${recipe.caloriesPerServing} cal</p>
             <div class="card-actions">
-                <a class="card-button" href="recipe-details.html?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
+                <a class="card-button" href="recipe-details.html?id=${recipe.id}">
+                    View Details
+                </a>
             </div>
         </div>
     `;
 }
 
 randomMealButton.addEventListener("click", openRandomRecipe);
-loadFeaturedRecipes();
+loadRecipeOfDay();

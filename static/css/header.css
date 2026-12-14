@@ -51,18 +51,19 @@ header {
 header .brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
     margin-right: auto;
 }
 
 header img {
     display: block;
-    height: 2.5rem;
+    height: 2.75rem;
     width: auto;
 }
 
 header h1 {
     margin: 0;
+    line-height: 1;
     font-size: 1.2rem;
 }
 
