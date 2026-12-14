@@ -4,6 +4,58 @@
     margin-top: 1.25rem;
 }
 
+.recipe-top-actions,
+.nutrition-calculator {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.recipe-top-actions {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.recipe-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0.75rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.recipe-action-button:hover {
+    background: var(--accent-dark);
+}
+
+.recipe-action-button:focus-visible {
+    outline: 3px solid var(--accent-tint);
+    outline-offset: 3px;
+}
+
+.recipe-back-link {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+}
+
+.recipe-back-link:hover {
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+}
+
+.favorite-button {
+    margin-top: 1.25rem;
+}
+
 .recipe-hero,
 .recipe-section {
     box-sizing: border-box;
@@ -184,6 +236,40 @@
     font-size: 0.8rem;
 }
 
+.nutrition-calculator {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.nutrition-calculator label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.nutrition-calculator select {
+    box-sizing: border-box;
+    padding: 0.75rem;
+    border: 1.5px solid var(--border-input);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.nutrition-calculator select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.nutrition-status {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
 .loading-state,
 .error-state {
     margin: 2rem 0;
@@ -216,6 +302,12 @@
 
     .recipe-info {
         grid-template-columns: repeat(4, 1fr);
+    }
+
+    .recipe-top-actions,
+    .nutrition-calculator {
+        flex-direction: row;
+        align-items: center;
     }
 
     .nutrition-grid {

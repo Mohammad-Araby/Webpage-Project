@@ -1,15 +1,50 @@
 let detailsContainer = document.getElementById("recipe-details");
 let recipeId = new URLSearchParams(window.location.search).get("id");
 
+function getFavorites() {
+    try {
+        let favorites = JSON.parse(localStorage.getItem("favorites"));
+        return Array.isArray(favorites) ? favorites : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function toggleFavorite(id) {
+    let recipeId = String(id);
+    let favorites = getFavorites();
+    let isFavorite = favorites.includes(recipeId);
+    let nextFavorites = isFavorite
+        ? favorites.filter(favoriteId => favoriteId !== recipeId)
+        : [...favorites, recipeId];
+
+    localStorage.setItem("favorites", JSON.stringify(nextFavorites));
+    return !isFavorite;
+}
+
+function getNutritionValues(recipe) {
+    let calories = recipe.caloriesPerServing;
+
+    return {
+        calories,
+        protein: calories * 0.3 / 4,
+        carbohydrates: calories * 0.5 / 4,
+        fat: calories * 0.2 / 9
+    };
+}
+
 function renderRecipe(recipe) {
     let ingredientsHtml = "";
     let instructionsHtml = "";
     let servings = recipe.servings;
-    let calories = recipe.caloriesPerServing;
+    let nutrition = getNutritionValues(recipe);
+    let calories = nutrition.calories;
     let category = recipe.mealType[0];
-    let protein = Math.round(calories * 0.3 / 4);
-    let carbohydrates = Math.round(calories * 0.5 / 4);
-    let fat = Math.round(calories * 0.2 / 9);
+    let protein = Math.round(nutrition.protein);
+    let carbohydrates = Math.round(nutrition.carbohydrates);
+    let fat = Math.round(nutrition.fat);
+    let favorite = getFavorites().includes(String(recipe.id));
+    let defaultServings = Math.min(5, Math.max(1, servings));
 
     for (let i = 0; i < recipe.ingredients.length; i++) {
         ingredientsHtml += `
@@ -28,6 +63,12 @@ function renderRecipe(recipe) {
 
     detailsContainer.innerHTML = `
         <article class="recipe-details">
+            <div class="recipe-top-actions">
+                <a class="recipe-action-button recipe-back-link" href="recipes.html">
+                    Back to Recipes
+                </a>
+            </div>
+
             <section class="recipe-hero">
                 <div class="image-gallery">
                     <img class="gallery-image" src="${recipe.image}" alt="${recipe.name}">
@@ -47,6 +88,10 @@ function renderRecipe(recipe) {
                     <div><dt>Servings</dt><dd>${servings}</dd></div>
                     <div><dt>Cuisine</dt><dd>${recipe.cuisine}</dd></div>
                 </dl>
+                <button id="favorite-button" class="recipe-action-button favorite-button" type="button"
+                        aria-pressed="${favorite}">
+                    ${favorite ? "Added to Favorites" : "Add to Favorites"}
+                </button>
             </section>
 
             <section class="recipe-section">
@@ -73,9 +118,52 @@ function renderRecipe(recipe) {
                     <div class="nutrition-item"><dt>Fat</dt><dd>${fat} g</dd></div>
                 </dl>
                 <p class="nutrition-note">Nutrition values are estimates based on calories per serving.</p>
+                <div class="nutrition-calculator">
+                    <label for="servings-select">Number of servings</label>
+                    <select id="servings-select">
+                        <option value="1" ${defaultServings === 1 ? "selected" : ""}>1 serving</option>
+                        <option value="2" ${defaultServings === 2 ? "selected" : ""}>2 servings</option>
+                        <option value="3" ${defaultServings === 3 ? "selected" : ""}>3 servings</option>
+                        <option value="4" ${defaultServings === 4 ? "selected" : ""}>4 servings</option>
+                        <option value="5" ${defaultServings === 5 ? "selected" : ""}>5 servings</option>
+                    </select>
+                    <button id="calculate-nutrition-button" class="recipe-action-button" type="button">
+                        Calculate Nutrition
+                    </button>
+                    <p id="nutrition-status" class="nutrition-status" role="status" aria-live="polite"></p>
+                </div>
             </section>
         </article>
     `;
+}
+
+function calculateNutrition(recipe) {
+    let servings = Number(document.getElementById("servings-select").value);
+    let nutritionGrid = document.querySelector(".nutrition-grid");
+    let status = document.getElementById("nutrition-status");
+    let nutrition = getNutritionValues(recipe);
+
+    nutritionGrid.innerHTML = `
+        <div class="nutrition-item"><dt>Total calories</dt><dd>${Math.round(nutrition.calories * servings)} kcal</dd></div>
+        <div class="nutrition-item"><dt>Calories per serving</dt><dd>${Math.round(nutrition.calories)} kcal</dd></div>
+        <div class="nutrition-item"><dt>Total protein</dt><dd>${Math.round(nutrition.protein * servings)} g</dd></div>
+        <div class="nutrition-item"><dt>Total carbohydrates</dt><dd>${Math.round(nutrition.carbohydrates * servings)} g</dd></div>
+        <div class="nutrition-item"><dt>Total fat</dt><dd>${Math.round(nutrition.fat * servings)} g</dd></div>
+    `;
+    status.textContent = "Nutrition calculated for " + servings + " servings.";
+}
+
+function attachRecipeActions(recipe) {
+    let favoriteButton = document.getElementById("favorite-button");
+    let calculateButton = document.getElementById("calculate-nutrition-button");
+
+    favoriteButton.addEventListener("click", () => {
+        let isFavorite = toggleFavorite(recipe.id);
+        favoriteButton.textContent = isFavorite ? "Added to Favorites" : "Add to Favorites";
+        favoriteButton.setAttribute("aria-pressed", isFavorite);
+    });
+
+    calculateButton.addEventListener("click", () => calculateNutrition(recipe));
 }
 
 async function loadRecipe() {
@@ -91,6 +179,7 @@ async function loadRecipe() {
 
         document.title = recipe.name + " | Recipe Explorer";
         renderRecipe(recipe);
+        attachRecipeActions(recipe);
     } catch (error) {
         detailsContainer.innerHTML =
             '<p class="error-state">This recipe could not be loaded. Please try again.</p>';
