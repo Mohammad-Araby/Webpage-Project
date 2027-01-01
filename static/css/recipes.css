@@ -141,7 +141,7 @@ body {
     grid-row: 2;
     align-self: start;
     margin: 0;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -201,7 +201,7 @@ body {
 }
 
 .card-button {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: none;
 }
 
@@ -220,7 +220,7 @@ body {
 }
 
 .favorite-button.is-favorite {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .card-button:focus-visible,

@@ -25,7 +25,7 @@ main {
 
 .eyebrow {
     margin: 0 0 0.35rem;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -54,14 +54,14 @@ main {
     border: 0;
     border-radius: 999px;
     background: var(--accent);
-    color: var(--surface);
+    color: var(--on-accent);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .reload-recipes-button:hover {
-    background: var(--accent-dark);
+    background: var(--accent-strong);
 }
 
 .reload-recipes-button:focus-visible {

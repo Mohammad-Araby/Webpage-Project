@@ -25,7 +25,7 @@
     border: 0;
     border-radius: 999px;
     background: var(--accent);
-    color: var(--surface);
+    color: var(--on-accent);
     font: inherit;
     font-weight: 700;
     text-decoration: none;
@@ -33,7 +33,7 @@
 }
 
 .recipe-action-button:hover {
-    background: var(--accent-dark);
+    background: var(--accent-strong);
 }
 
 .recipe-action-button:focus-visible {

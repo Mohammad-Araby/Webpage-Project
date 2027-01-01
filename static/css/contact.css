@@ -69,7 +69,7 @@ main {
     margin: 0;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .team-bio {
@@ -262,7 +262,7 @@ main {
     border: none;
     border-radius: 999px;
     background: var(--accent);
-    color: var(--surface);
+    color: var(--on-accent);
     font: inherit;
     width: 100%;
     font-weight: 600;
@@ -272,7 +272,7 @@ main {
 }
 
 .submit-btn:hover {
-    background: var(--accent-dark);
+    background: var(--accent-strong);
 }
 
 .submit-btn:focus-visible {

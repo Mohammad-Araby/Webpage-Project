@@ -83,7 +83,7 @@ body {
 }
 
 .btn-primary:hover {
-    background: var(--accent-dark);
+    background: var(--accent-strong);
 }
 
 .btn-secondary {
