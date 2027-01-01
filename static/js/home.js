@@ -16,7 +16,7 @@ async function getRecipes() {
 async function openRandomRecipe() {
     let recipes = await getRecipes();
     let randomIndex = Math.floor(Math.random() * recipes.length);
-    window.location.href = "recipe-details.html?id=" + recipes[randomIndex].id;
+    window.location.href = "recipe-details.php?id=" + recipes[randomIndex].id;
 }
 
 async function loadRecipeOfDay() {
@@ -51,7 +51,7 @@ function createRecipeOfDayCard(recipe) {
                     It is made with ${recipe.ingredients[0]}, ${recipe.ingredients[1]},
                     and ${recipe.ingredients[2]}.
                 </p>
-                <a class="recipe-action-button" href="recipe-details.html?id=${recipe.id}">View Details</a>
+                <a class="recipe-action-button" href="recipe-details.php?id=${recipe.id}">View Details</a>
             </div>
             <dl class="recipe-info">
                 <div><dt>Preparation</dt><dd>${recipe.prepTimeMinutes} min</dd></div>
@@ -74,7 +74,7 @@ function createRecipeCard(recipe) {
             <p class="card-description">${recipe.description || recipe.instructions[0]}</p>
             <p class="card-calories">${recipe.caloriesPerServing} cal</p>
             <div class="card-actions">
-                <a class="card-button" href="recipe-details.html?id=${recipe.id}">
+                <a class="card-button" href="recipe-details.php?id=${recipe.id}">
                     View Details
                 </a>
             </div>

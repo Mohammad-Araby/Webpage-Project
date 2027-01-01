@@ -79,7 +79,7 @@ function renderRecipe(recipe) {
     detailsContainer.innerHTML = `
         <article class="recipe-details">
             <div class="recipe-top-actions">
-                <a class="recipe-action-button recipe-back-link" href="recipes.html">
+                <a class="recipe-action-button recipe-back-link" href="recipes.php">
                     Back to Recipes
                 </a>
             </div>

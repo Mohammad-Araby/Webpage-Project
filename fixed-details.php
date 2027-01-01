@@ -4,30 +4,30 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Pancake | Recipe Explorer</title>
-        <link rel="stylesheet" href="../static/css/header.css">
-        <link rel="stylesheet" href="../static/css/fixed-details.css">
-        <script src="../static/js/fixed-details.js" defer></script>
+        <link rel="stylesheet" href="static/css/header.css">
+        <link rel="stylesheet" href="static/css/fixed-details.css">
+        <script src="static/js/fixed-details.js" defer></script>
     </head>
     <body>
         <header>
             <div class="brand">
-                <a class="brand-link" href="index.html">
+                <a class="brand-link" href="index.php">
                     <h1>Recipe Explorer</h1>
-                    <img src="../static/images/logo.png" alt="Recipe Explorer home">
+                    <img src="static/images/logo.png" alt="Recipe Explorer home">
                 </a>
             </div>
             <nav aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="recipes.html" aria-current="page">Recipes</a>
-                <a href="nutrition.html">Nutrition</a>
-                <a href="contact.html">Contact</a>
+                <a href="index.php">Home</a>
+                <a href="recipes.php" aria-current="page">Recipes</a>
+                <a href="nutrition.php">Nutrition</a>
+                <a href="contact.php">Contact</a>
             </nav>
         </header>
 
         <main id="recipe-details">
             <article class="fixed-recipe-page">
                 <div class="fixed-recipe-back">
-                    <a class="fixed-recipe-button fixed-recipe-back-link" href="recipes.html">
+                    <a class="fixed-recipe-button fixed-recipe-back-link" href="recipes.php">
                         Back to Recipes
                     </a>
                 </div>
@@ -35,8 +35,8 @@
                 <section class="fixed-recipe-hero">
                     <div class="fixed-recipe-media">
                         <div class="fixed-recipe-gallery">
-                            <img src="../static/images/pic1.jpg" alt="Pancake">
-                            <img src="../static/images/pic2.jpg" alt="Pancake preparation">
+                            <img src="static/images/pic1.jpg" alt="Pancake">
+                            <img src="static/images/pic2.jpg" alt="Pancake preparation">
                         </div>
 
                         <button id="favorite-button" class="fixed-recipe-button favorite-button"
@@ -64,8 +64,8 @@
 
                 <section class="fixed-recipe-section fixed-recipe-video-section">
                     <h2>Recipe Video</h2>
-                    <video controls playsinline preload="metadata" poster="../static/images/pic2.jpg">
-                        <source src="../static/images/video.mp4" type="video/mp4">
+                    <video controls playsinline preload="metadata" poster="static/images/pic2.jpg">
+                        <source src="static/images/video.mp4" type="video/mp4">
                         Your browser does not support the video element.
                     </video>
                 </section>
@@ -134,7 +134,7 @@
                     <span class="footer-dot" aria-hidden="true">&bull;</span>
                     <a href="tel:+962000000000">+962 00 000 0000</a>
                     <span class="footer-dot" aria-hidden="true">&bull;</span>
-                    <a class="footer-support" href="contact.html#contact-form">Contact Us</a>
+                    <a class="footer-support" href="contact.php#contact-form">Contact Us</a>
                 </div>
             </div>
         </footer>

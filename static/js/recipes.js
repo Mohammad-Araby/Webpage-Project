@@ -139,7 +139,7 @@ function renderRecipes(recipes) {
             <p class="card-description">${shortDescription(recipe)}</p>
             <p class="card-calories">${recipe.caloriesPerServing} cal</p>
             <div class="card-actions">
-                <a class="card-button" href="recipe-details.html?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
+                <a class="card-button" href="recipe-details.php?id=${recipe.id}" aria-label="View details for ${recipe.name}">View Details</a>
                 <button class="favorite-button ${isFavorite ? "is-favorite" : ""}" type="button"
                         data-id="${recipe.id}" aria-pressed="${isFavorite}">${isFavorite ? "Added to Favorites" : "Add to Favorites"}</button>
             </div>

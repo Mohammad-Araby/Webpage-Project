@@ -4,24 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recipe Explorer | Contact</title>
-    <link rel="stylesheet" href="../static/css/header.css">
-    <link rel="stylesheet" href="../static/css/contact.css">
-    <script src="../static/js/contact-validation.js" defer></script>
-    <script src="../static/js/theme.js"></script>
+    <link rel="stylesheet" href="static/css/header.css">
+    <link rel="stylesheet" href="static/css/contact.css">
+    <script src="static/js/contact-validation.js" defer></script>
+    <script src="static/js/theme.js"></script>
 </head>
     <body>
         <header>
             <div class="brand">
-                <a class="brand-link" href="index.html">
+                <a class="brand-link" href="index.php">
                     <h1>Recipe Explorer</h1>
-                    <img src="../static/images/logo.png" alt="Recipe Explorer home">
+                    <img src="static/images/logo.png" alt="Recipe Explorer home">
                 </a>
             </div>
             <nav aria-label="Main">
-                <a href="index.html" >Home</a>
-                <a href="recipes.html">Recipes</a>
-                <a href="nutrition.html">Nutrition</a>
-                <a href="contact.html" aria-current="page">Contact</a>
+                <a href="index.php" >Home</a>
+                <a href="recipes.php">Recipes</a>
+                <a href="nutrition.php">Nutrition</a>
+                <a href="contact.php" aria-current="page">Contact</a>
             </nav>
             <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"></button>
         </header>
@@ -34,7 +34,7 @@
 
                 <div class="team-grid">
                     <article class="team-card">
-                        <img src="../static/images/najjar.webp" alt="Najjar avatar">
+                        <img src="static/images/najjar.webp" alt="Najjar avatar">
                         <div>
                             <h3>Mohammad Najjar</h3>
                             <p class="team-role">JavaScript &amp; API Integration</p>
@@ -44,7 +44,7 @@
                     </article>
 
                     <article class="team-card">
-                        <img src="../static/images/araby.webp" alt="Araby Avatar">
+                        <img src="static/images/araby.webp" alt="Araby Avatar">
                         <div>
                             <h3>Mohammad Araby</h3>
                             <p class="team-role">UI Design &amp; Frontend Layout</p>
@@ -174,7 +174,7 @@
                     <span class="footer-dot" aria-hidden="true">&bull;</span>
                     <a href="tel:+962000000000">+962 00 000 0000</a>
                     <span class="footer-dot" aria-hidden="true">&bull;</span>
-                    <a class="footer-support" href="contact.html#contact-form">Contact Us</a>
+                    <a class="footer-support" href="contact.php#contact-form">Contact Us</a>
                 </div>
             </div>
         </footer>
