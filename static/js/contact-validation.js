@@ -11,6 +11,7 @@ const fields = {
 };
 
 const genderRadios = form.querySelectorAll('input[name="gender"]');
+const genderGroup = genderRadios[0].closest('.radio-options');
 const genderError = genderRadios[0].closest('fieldset').querySelector('.error-msg');
 
 function getErrorElement(input) {
@@ -22,7 +23,7 @@ function setError(input, message) {
     const errorEl = getErrorElement(input);
     errorEl.textContent = message;
     input.setAttribute('aria-invalid', message ? 'true' : 'false');
-    input.classList.toggle('is-invalid', Boolean(message));
+    input.classList.toggle('invalid', Boolean(message));
     return !message;
 }
 
@@ -61,6 +62,7 @@ function validateSubject() {
 function validateGender() {
     const isChecked = Array.from(genderRadios).some((radio) => radio.checked);
     genderError.textContent = isChecked ? '' : 'Please select a gender option.';
+    genderGroup.classList.toggle('invalid', !isChecked);
     return isChecked;
 }
 
