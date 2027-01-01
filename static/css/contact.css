@@ -106,10 +106,10 @@ main {
     border-radius: 16px;
     padding: 1rem;
     margin: 0;
+    background: var(--surface);
 }
 
 #contact-form fieldset fieldset {
-    background: var(--surface-alt);
     padding: 0.65rem 0.75rem 0.55rem;
     margin-bottom: 1rem;
     gap: 0;
