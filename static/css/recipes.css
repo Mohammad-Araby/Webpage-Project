@@ -229,7 +229,6 @@ body {
     outline-offset: 2px;
 }
 
-/* Tablet and desktop (>= 600px) */
 @media (min-width: 600px) {
     .cards-section {
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
