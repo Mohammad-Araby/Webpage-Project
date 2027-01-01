@@ -8,9 +8,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const sync = () => button.setAttribute("aria-pressed", root.dataset.theme === "dark");
     sync();
 
+    let transitionTimer;
+
     button.addEventListener("click", () => {
-        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("theme", root.dataset.theme);
-        sync();
-    });
+    root.classList.add("theme-transition");
+    void root.offsetWidth;
+
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+    sync();
+
+    clearTimeout(transitionTimer);
+    transitionTimer = setTimeout(() => {
+        root.classList.remove("theme-transition");
+    }, 500);
+});
 });
