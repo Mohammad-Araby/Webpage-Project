@@ -3,22 +3,56 @@
     /* accent: */
     --accent: #C2410C;
     --accent-dark: #9A3412;
+    --accent-strong: #9A3412;
     --accent-hover: #E85D04;
     --accent-tint: #FFEDD5;
-    --accent-bg: #FFFBF7;
+    --accent-text: #C2410C;
+    --accent-bg: #1A1A1A;
+    --on-accent: #fff;
 
     /* neutrals: */
     --text: #1F2937;
     --text-muted: #4B5563;
     --text-soft: #6B7280;
+
     --border: #E5E7EB;
     --border-strong: #D1D5DB;
     --border-input: #8B919C;
+
     --surface: #fff;
     --surface-alt: #F9FAFB;
+
     --error: #DC2626;
     --error-bg: #FEF2F2;
 }
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --accent: #C2410C;
+    --accent-strong: #9A3412;
+    --accent-hover: #FB923C;
+    --accent-dark: #FDBA74;
+    --accent-tint: #431407;
+    --accent-text: #FB923C;
+    --accent-bg: #1A1A1A;
+
+    /* neutrals: */
+    --text: #EDEDED;
+    --text-muted: #B3B3B3;
+    --text-soft: #8A8A8A;
+
+    --border: #1F1F1F;
+    --border-strong: #2E2E2E;
+    --border-input: #666;
+
+    --surface: #121212;
+    --surface-alt: #000;
+
+    --error: #F87171;
+    --error-bg: #1C0909;
+}
+
+:root[data-theme="dark"] header { border: 1px solid var(--border); }
 
 * {
     -webkit-tap-highlight-color: transparent;
@@ -30,6 +64,8 @@ body {
     display: flex;
     flex-direction: column;
     font-family: "Plus Jakarta Sans", sans-serif;
+    background: var(--surface-alt);
+    color: var(--text);
 }
 
 main {
@@ -108,6 +144,18 @@ header nav a[aria-current="page"] {
     color: var(--accent-dark);
     font-weight: 600;
 }
+
+.theme-toggle {
+    width: 2.5rem; height: 2.5rem; margin-left: 1rem; padding: 0;
+    border: 1px solid var(--border-strong); border-radius: 50%;
+    background: none; color: var(--text); cursor: pointer;
+}
+.theme-toggle::before {
+    content: ""; display: block; width: 1.25rem; height: 1.25rem; margin: auto;
+    background: currentColor;
+    mask: url("../images/moon.svg") center / contain no-repeat;
+}
+.theme-toggle[aria-pressed="true"]::before { mask-image: url("../images/sun.svg"); }
 
 /* shared footer */
 .site-footer {
